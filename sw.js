@@ -1,11 +1,12 @@
-const CACHE_NAME = 'galactica-rss-web-v4.2';
+const CACHE_NAME = 'galactica-rss-web-v5.0';
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-16.png',
   './icon-48.png',
-  './icon-128.png'
+  './icon-128.png',
+  './kofi.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -30,7 +31,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Estratégia Network-First para navegação (inclusive URLs recebidas pelo Web Share Target)
   if (event.request.mode === 'navigate' || url.pathname.endsWith('index.html')) {
     event.respondWith(
       fetch(event.request)
@@ -46,7 +46,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Estratégia Cache-First para manifest.json, ícones e recursos estáticos locais
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

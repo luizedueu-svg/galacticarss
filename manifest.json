@@ -1,7 +1,7 @@
 {
-"name": "Galactica RSS",
+"name": "Galactica RSS — Salvos",
 "short_name": "Galactica RSS",
-"description": "Leitor de feeds RSS limpo, sincronizado e com resumo por IA.",
+"description": "Leitor de artigos salvos sincronizado com o Galactica RSS e resumo por IA.",
 "start_url": "./index.html",
 "scope": "./",
 "display": "standalone",
@@ -12,14 +12,13 @@
 {
 "src": "icon-48.png",
 "sizes": "48x48",
-"type": "image/png",
-"purpose": "any"
+"type": "image/png"
 },
 {
 "src": "icon-128.png",
 "sizes": "128x128",
 "type": "image/png",
-"purpose": "any"
+"purpose": "any maskable"
 }
 ],
 "share_target": {
